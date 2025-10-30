@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glosario Web Moderno</title>
+    <style>
+        @media print {
+            @page {
+                size: A4;
+                margin: 2cm;
+            }
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+            .no-break {
+                page-break-inside: avoid;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            max-width: 21cm;
+            margin: 0 auto;
+            padding: 2cm;
+        }
+
+        .cover {
+            text-align: center;
+            padding: 4cm 2cm;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 2cm;
+        }
+
+        .cover h1 {
+            font-size: 2.5em;
+            margin-bottom: 0.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cover .subtitle {
+            font-size: 1.3em;
+            margin-bottom: 1em;
+            opacity: 0.95;
+        }
+
+        .cover .meta {
+            font-size: 0.9em;
+            margin-top: 2em;
+            opacity: 0.9;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.3em;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-top: 1.2em;
+            margin-bottom: 0.4em;
+        }
+
+        h3 {
+            color: #555;
+            font-size: 1.2em;
+            margin-top: 1em;
+            margin-bottom: 0.3em;
+        }
+
+        p {
+            margin-bottom: 0.8em;
+            text-align: justify;
+        }
+
+        .section {
+            margin-bottom: 2em;
+        }
+
+        .highlight-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 1em;
+            margin: 1em 0;
+            border-radius: 4px;
+        }
+
+        .example-box {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 1em;
+            margin: 1em 0;
+            border-radius: 4px;
+        }
+
+        .code {
+            background: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 1em;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            margin: 1em 0;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1em 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1em 0;
+            font-size: 0.9em;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.6em;
+            text-align: left;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        ul, ol {
+            margin-left: 2em;
+            margin-bottom: 1em;
+        }
+
+        li {
+            margin-bottom: 0.4em;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 1.5em;
+            border-radius: 8px;
+            margin-bottom: 2em;
+        }
+
+        .toc h2 {
+            margin-top: 0;
+            color: #667eea;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            padding: 0.3em 0;
+            border-bottom: 1px dotted #ddd;
+        }
+
+        .toc li:last-child {
+            border-bottom: none;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 0.3em;
+        }
+
+        .diagram {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 1em;
+            margin: 1em 0;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .tip {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 1em;
+            margin: 1em 0;
+            border-radius: 4px;
+        }
+
+        .tip::before {
+            content: "💡 Tip: ";
+            font-weight: bold;
+            color: #2196F3;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .print-button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+        }
+
+        @media print {
+            .print-button {
+                display: none;
+            }
+        }
+
+        strong {
+            color: #667eea;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.2em 0.6em;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin-left: 0.5em;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+
+    <div class="cover page-break">
+        <h1>🌐 GLOSARIO WEB MODERNO</h1>
+        <div class="subtitle">Trabajo Práctico N°3.5 - Mi Guía Personal de Desarrollo Web</div>
+        <div class="meta">
+            <p><em>Una referencia práctica con ejemplos reales de nuestros trabajos</em></p>
+        </div>
+    </div>
+
+    <div class="toc no-break">
+        <h2>📑 ÍNDICE</h2>
+        <ul>
+            <li><strong>1.</strong> Conceptos Fundamentales de API</li>
+            <li><strong>2.</strong> Backend y Servidores</li>
+            <li><strong>3.</strong> Frontend y Consumo de APIs</li>
+            <li><strong>4.</strong> Protocolos, Seguridad y Buenas Prácticas</li>
+            <li><strong>5.</strong> Bibliografía y Fuentes</li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>1. CONCEPTOS FUNDAMENTALES DE API</h1>
+
+    <div class="section no-break">
+        <h2>1.1 API (Application Programming Interface)</h2>
+        
+        <div class="highlight-box">
+            <h3>¿Qué es?</h3>
+            <p>Imaginate una API como el menú de un restaurante. Vos (el cliente) no necesitás saber cómo se cocina cada plato, simplemente elegís del menú y el restaurante te lo trae preparado. Una API funciona igual: te permite pedir cosas a un sistema sin necesitar saber cómo funciona por dentro.</p>
+            <p><strong>Técnicamente:</strong> Es un conjunto de reglas y definiciones que permite que dos aplicaciones se comuniquen entre sí.</p>
+        </div>
+
+        <div class="example-box">
+            <h3>Ejemplo de la vida real (nuestro TP4):</h3>
+            <p>Cuando creamos la API de proyectos y tareas, expusimos endpoints como <code>/proyectos</code> y <code>/tareas</code>. Una app web puede pedirle a nuestra API "dame todos los proyectos" sin tener que tocar directamente la base de datos SQLite.</p>
+        </div>
+
+        <div class="diagram">
+Tu navegador → "Dame los proyectos" → API (FastAPI) → Base de datos
+Tu navegador ← [lista de proyectos] ← API responde    ← Consulta datos
+        </div>
+
+        <div class="diagram">
+┌─────────────┐      "Dame datos"     ┌──────────┐
+│   Cliente   │ ───────────────────────>│   API    │
+│  (Browser)  │                         │ (Server) │
+│             │<─────────────────────── │          │
+└─────────────┘   "Acá están (JSON)"   └──────────┘
+        </div>
+    </div>
+
+    <div class="section no-break">
+        <h2>1.2 REST y RESTful</h2>
+        
+        <div class="highlight-box">
+            <h3>¿Qué es?</h3>
+            <p>REST es como un "código de buenas maneras" para diseñar APIs. Si tu API sigue estas reglas, se dice que es "RESTful".</p>
+            <p>Pensalo así: así como hay reglas para escribir una carta formal (fecha arriba, saludo, despedida), REST tiene reglas para diseñar URLs y usar métodos HTTP.</p>
+        </div>
+
+        <h3>Las reglas principales:</h3>
+        <ol>
+            <li><strong>URLs claras:</strong> <code>/proyectos</code>, <code>/usuarios</code> (sustantivos, no verbos)</li>
+            <li><strong>Usar los métodos HTTP correctos:</strong> GET para leer, POST para crear, etc.</li>
+            <li><strong>Sin estado:</strong> Cada petición es independiente</li>
+            <li><strong>Respuestas en JSON:</strong> El formato estándar hoy en día</li>
+        </ol>
+
+        <div class="example-box">
+            <h3>Ejemplo del TP4 (súper RESTful):</h3>
+            <div class="code">
+GET    /proyectos          → "Dame todos los proyectos"
+POST   /proyectos          → "Creá un proyecto nuevo"
+GET    /proyectos/1        → "Dame el proyecto número 1"
+PUT    /proyectos/1        → "Actualizá el proyecto 1"
+DELETE /proyectos/1        → "Borrá el proyecto 1"
+            </div>
+        </div>
+
+        <div class="tip">
+            Si tu API es RESTful, cualquier desarrollador del mundo la puede entender sin que se la expliques. Es como hablar el mismo idioma.
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section no-break">
+        <h2>1.3 Endpoints</h2>
+        
+        <div class="highlight-box">
+            <h3>¿Qué es?</h3>
+            <p>Un endpoint es básicamente una dirección web específica donde tu API escucha peticiones. Es como la dirección de una casa: sabés exactamente dónde ir para pedir algo.</p>
+        </div>
+
+        <h3>Anatomía de un endpoint:</h3>
+        <div class="code">
+https://api.ejemplo.com/v1/usuarios/123/pedidos
+│      │               │  │         │   │
+│      │               │  │         │   └─ Sub-recurso
+│      │               │  │         └───── ID específico
+│      │               │  └─────────────── Recurso
+│      │               └────────────────── Versión de la API
+│      └────────────────────────────────── Dominio
+└───────────────────────────────────────── Protocolo
+        </div>
+
+        <div class="example-box">
+            <h3>Ejemplos concretos del TP4:</h3>
+            <div class="code">
+@app.get("/proyectos")                    # Lista todos los proyectos
+@app.post("/proyectos/{id}/tareas")       # Crea una tarea en un proyecto
+@app.get("/proyectos/{id}/resumen")       # Te da las estadísticas
+            </div>
+        </div>
+    </div>
+
+    <div class="section no-break">
+        <h2>1.4 Métodos HTTP</h2>
+        
+        <div class="highlight-box">
+            <h3>¿Qué son?</h3>
+            <p>Son como los verbos de internet. Le dicen al servidor qué querés hacer con un recurso.</p>
+            <p><strong>Imaginate que tenés un libro:</strong></p>
+            <ul>
+                <li><strong>GET</strong> = "Dejame leer el libro"</li>
+                <li><strong>POST</strong> = "Agregá un libro nuevo a la biblioteca"</li>
+                <li><strong>PUT</strong> = "Reemplazá todo el contenido del libro"</li>
+                <li><strong>DELETE</strong> = "Tirá el libro a la basura"</li>
+                <li><strong>PATCH</strong> = "Corregí solo esta página del libro"</li>
+            </ul>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Método</th>
+                        <th>¿Para qué sirve?</th>
+                        <th>¿Cambia cosas?</th>
+                        <th>Ejemplo del TP4</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>GET</strong></td>
+                        <td>Ver/Consultar datos</td>
+                        <td>No 👀</td>
+                        <td>GET /proyectos - Ver proyectos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>POST</strong></td>
+                        <td>Crear algo nuevo</td>
+                        <td>Sí ✏️</td>
+                        <td>POST /proyectos - Crear proyecto</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PUT</strong></td>
+                        <td>Actualizar todo</td>
+                        <td>Sí 🔄</td>
+                        <td>PUT /proyectos/1 - Actualizar todo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DELETE</strong></td>
+                        <td>Borrar</td>
+                        <td>Sí 🗑️</td>
+                        <td>DELETE /tareas/5 - Borrar tarea</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PATCH</strong></td>
+                        <td>Actualizar solo una parte</td>
+                        <td>Sí ✂️</td>
+                        <td>PATCH /proyectos/1 - Cambiar nombre</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tip">
+            GET es como mirar un escaparate, POST es como comprar algo nuevo, PUT es cambiar todo el producto, y DELETE es devolverlo.
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section no-break">
+        <h2>1.5 Códigos de Estado HTTP</h2>
+        
+        <div class="highlight-box">
+            <h3>¿Qué son?</h3>
+            <p>Son como los emoticones del servidor. Te dicen rápidamente si todo salió bien, si la cagaste, o si el servidor tuvo un problema.</p>
+            <p>Son números de 3 dígitos que empiezan con:</p>
+            <ul>
+                <li><strong>2xx</strong> = "Todo joya" 😊</li>
+                <li><strong>3xx</strong> = "Andá para otro lado" 🔄</li>
+                <li><strong>4xx</strong> = "Vos la cagaste" 😅</li>
+                <li><strong>5xx</strong> = "Yo (servidor) la cagué" 💥</li>
+            </ul>
+        </div>
+
+        <h3>🎉 2xx - Todo bien:</h3>
+        <ul>
+            <li><strong>200 OK:</strong> "Acá está lo que pediste"</li>
+            <li><strong>201 Created:</strong> "Lo creé! Acá está"</li>
+            <li><strong>204 No Content:</strong> "Lo hice pero no tengo nada que devolverte"</li>
+        </ul>
+
+        <h3>🔄 3xx - Redirección:</h3>
+        <ul>
+            <li><strong>301 Moved Permanently:</strong> "Esto se mudó para siempre"</li>
+            <li><strong>304 Not Modified:</strong> "No cambió nada, usá tu caché"</li>
+        </ul>
+
+        <h3>😅 4xx - Error tuyo:</h3>
+        <ul>
+            <li><strong>400 Bad Request:</strong> "Mandaste cualquiera en los datos"</li>
+            <li><strong>401 Unauthorized:</strong> "¿Quién sos? Logueate primero"</li>
+            <li><strong>403 Forbidden:</strong> "Sé quién sos pero no tenés permiso"</li>
+            <li><strong>404 Not Found:</strong> "Eso no existe acá"</li>
+            <li><strong>409 Conflict:</strong> "Ya existe algo con ese nombre"</li>
+            <li><strong>422 Unprocessable Entity:</strong> "Los datos están mal formateados"</li>
+        </ul>
+
+        <h3>💥 5xx - Error del servidor:</h3>
+        <ul>
+            <li><strong>500 Internal Server Error:</strong> "Me rompí, no sé qué pasó"</li>
+            <li><strong>502 Bad Gateway:</strong> "El servidor intermedio falló"</li>
+            <li><strong>503 Service Unavailable:</strong> "Estoy caído temporalmente"</li>
+        </ul>
+
+        <div class="tip">
+            Cuando algo no funciona, el código te dice quién tiene la culpa (vos con 4xx o el servidor con 5xx).
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section no-break">
+        <h2>1.6 Request y Response</h2>
+        
+        <div class="highlight-box">
+            <h3>¿Qué son?</h3>
+            <p>Es como una conversación entre vos y el servidor:</p>
+            <ul>
+                <li><strong>Request (Petición):</strong> Lo que VOS le preguntás al servidor</li>
+                <li><strong>Response (Respuesta):</strong> Lo que el SERVIDOR te contesta</li>
+            </ul>
+        </div>
+
+        <h3>La petición (Request):</h3>
+        <div class="code">
+POST /proyectos HTTP/1.1                    ← Método + URL + Versión
+Host: localhost:8000                        ← A dónde va
+Content-Type: application/json              ← Qué tipo de datos enviás
+Authorization: Bearer token123              ← Tu credencial
+
+{                                           ← Los datos que mandás
+  "nombre": "Proyecto Nuevo",
+  "descripcion": "Mi proyecto genial"
+}
+        </div>
+
+        <p><strong>Tiene 3 partes:</strong></p>
+        <ol>
+            <li><strong>Primera línea:</strong> Qué querés hacer y dónde</li>
+            <li><strong>Headers (cabeceras):</strong> Info extra sobre la petición</li>
+            <li><strong>Body (cuerpo):</strong> Los datos que mandás (si aplica)</li>
+        </ol>
+
+        <h3>La respuesta (Response):</h3>
+        <div class="code">
+HTTP/1.1 201 Created                        ← Protocolo + Código
+Content-Type: application/json              ← Qué tipo devuelve
+Date: Wed, 29 Oct 2025 10:30:00 GMT        ← Cuándo respondió
+
+{                                           ← Los datos
+  "id": 1,
+  "nombre": "Proyecto Nuevo",
+  "descripcion": "Mi proyecto genial",
+  "fecha_creacion": "2025-10-29T10:30:00"
+}
+        </div>
+
+        <div class="diagram">
+TU NAVEGADOR                    EL SERVIDOR
+     │                               │
+     │  1. "Che, creame un proyecto" │
+     │     POST /proyectos            │
+     │ ─────────────────────────────> │
+     │                                │
+     │            2. "Ok, lo proceso" │
+     │            3. Lo guarda en BD  │
+     │                                │
+     │  4. "Listo, acá está"         │
+     │     201 Created                │
+     │ <───────────────────────────── │
+        </div>
+
+        <div class="tip">
+            Es como WhatsApp: vos mandás un mensaje (request) y esperás la respuesta (response).
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>2. BACKEND Y SERVIDORES</h1>
+
+    <div class="section no-break">
+        <h2>2.1 Backend / Frontend - La diferencia</h2>
+        
+        <div class="highlight-box">
+            <h3>En criollo:</h3>
+            <p><strong>Backend</strong> es lo que NO se ve, <strong>Frontend</strong> es lo que SÍ se ve.</p>
+        </div>
+
+        <h3>Backend (El Detrás de Escena)</h3>
+        <p><strong>¿De qué se encarga?</strong></p>
+        <ul>
+            <li>🧠 La lógica del negocio</li>
+            <li>💾 Guardar y traer datos de la base de datos</li>
+            <li>🔐 Seguridad y autenticación</li>
+            <li>⚙️ Procesar información</li>
+            <li>📡 Las APIs</li>
+        </ul>
+
+        <p><strong>Tecnologías:</strong> Python (FastAPI, Django, Flask), Node.js, Java, PostgreSQL, MongoDB</p>
+
+        <h3>Frontend (La Cara Visible)</h3>
+        <p><strong>¿De qué se encarga?</strong></p>
+        <ul>
+            <li>🎨 Diseño visual (colores, botones, layout)</li>
+            <li>🖱️ Interactividad (clicks, formularios)</li>
+            <li>📱 Experiencia de usuario</li>
+            <li>🔄 Mostrar los datos de forma linda</li>
+            <li>📡 Consumir las APIs del backend</li>
+        </ul>
+
+        <p><strong>Tecnologías:</strong> HTML, CSS, JavaScript, React, Vue, Angular</p>
+
+        <div class="diagram">
+┌─────────────────────────────────────────┐
+│           FRONTEND                      │
+│      (Lo que el usuario VE)             │
+│  ┌──────────┐  ┌──────────┐            │
+│  │   HTML   │  │   CSS    │            │
+│  └──────────┘  └──────────┘            │
+│           "Dame datos" (HTTP)           │
+└──────────────────┼─────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────┐
+│           BACKEND                       │
+│    (Lo que el usuario NO ve)            │
+│  ┌──────────┐  ┌──────────┐            │
+│  │ FastAPI  │  │  SQLite  │            │
+│  └──────────┘  └──────────┘            │
+└─────────────────────────────────────────┘
+        </div>
+
+        <div class="tip">
+            <strong>Frontend</strong> = El mozo del restaurante (te muestra el menú, toma tu pedido)<br>
+            <strong>Backend</strong> = La cocina (prepara la comida, guarda ingredientes)
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section no-break">
+        <h2>2.2 Frameworks</h2>
+        
+        <div class="highlight-box">
+            <h3>¿Qué son?</h3>
+            <p>Un framework es como comprar una casa ya hecha en vez de construirla ladrillo por ladrillo. Te da la estructura base y vos solo agregás tus cosas.</p>
+        </div>
+
+        <h3>¿Por qué usarlos?</h3>
+        <ul>
+            <li>⏱️ Ahorrás BANDA de tiempo</li>
+            <li>🛡️ Seguridad ya implementada</li>
+            <li>📚 Documentación y comunidad</li>
+            <li>🏗️ Buenas prácticas incluidas</li>
+            <li>🐛 Menos bugs</li>
+        </ul>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Framework</th>
+                        <th>Lenguaje</th>
+                        <th>Onda</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>FastAPI</strong></td>
+                        <td>Python</td>
+                        <td>Moderno, rápido, fácil (el nuestro)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Django</strong></td>
+                        <td>Python</td>
+                        <td>Completo, viene con TODO</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flask</strong></td>
+                        <td>Python</td>
+                        <td>Minimalista, vos elegís qué agregar</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Express</strong></td>
+                        <td>Node.js</td>
+                        <td>El más usado en JavaScript</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Spring</strong></td>
+                        <td>Java</td>
+                        <td>Para empresas grandes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tip">
+            Los frameworks son como usar un microondas en vez de prender fuego con palitos.
+        </div>
+    </div>
+
+    <div class="section no-break">
+        <h2>2.3 FastAPI - Nuestro framework</h2>
+        
+        <div class="highlight-box">
+            <h3>¿Qué es?</h3>
+            <p>Es el framework que usamos en los TPs. Es moderno, rápido y fácil de aprender. Fue creado en 2018 y ya es súper popular.</p>
+        </div>
+
+        <h3>¿Por qué es tan copado?</h3>
+        <ol>
+            <li><strong>Rápido de usar:</strong> Menos código para hacer más cosas</li>
+            <li><strong>Rápido de ejecutar:</strong> Tan veloz como Node.js o Go</li>
+            <li><strong>Documentación gratis:</strong> Te genera Swagger automáticamente</li>
+            <li><strong>Validación automática:</strong> Si mandás datos mal, te lo dice solo</li>
+            <li><strong>Async:</strong> Puede manejar muchas peticiones a la vez</li>
+            <li><strong>Type hints:</strong> Usa las anotaciones de Python</li>
+        </ol>
+
+        <div class="tip">
+            <strong>Lo mejor:</strong> Cuando corrés el server, entrás a <code>/docs</code> y tenés una interfaz para probar todo sin escribir código.
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>3. FRONTEND Y CONSUMO DE APIs</h1>
+
+    <div class="section no-break">
+        <h2>3.1 Frontend</h2>
+        
+        <div class="highlight-box">
+            <h3>¿Qué es?</h3>
+            <p>Es la parte "de adelante" de una aplicación, todo lo que el usuario VE y con lo que INTERACTÚA.</p>
+        </div>
+
+        <h3>Las tres tecnologías base:</h3>
+        
+        <div class="example-box">
+            <p><strong>1. HTML</strong> - La estructura</p>
+            <p>Define QUÉ hay en la página (títulos, párrafos, botones)</p>
+        </div>
+
+        <div class="example
